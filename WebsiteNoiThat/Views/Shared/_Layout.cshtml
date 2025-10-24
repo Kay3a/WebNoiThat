@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nội Thất Seven</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/css/nivo-slider.css" rel="stylesheet" />
+    <link href="~/Content/css/owl.carousel.css" rel="stylesheet" />
+    <link href="~/Content/css/owl.theme.css" rel="stylesheet" />
+    <link href="~/Scripts/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/css/style.css" rel="stylesheet" />
+    <link href="~/Content/css/site.css" rel="stylesheet" />
+    <link href="~/Content/css/Slider.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    @*Sử dụng Bootstrap cục bộ*@
+    <link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/css/bootstrap-theme.min.css" rel="stylesheet" />
+
+</head>
+<body>
+    <header id="header">
+        <div class="topbar">
+            <p>Hotline Mua Hàng: <a href="tel:0354 639 103">0354 639 103</a> | Hotline CSKH: <b>0354 639 103</b> | Email CSKH: <b>maivu00174@gmail.vn</b></p>
+        </div>
+
+        <div class="header">
+            <br />
+            <br />
+            <div class="container">
+                <div class="col-xs-12 col-sm-6 col-md-4">
+                    <form action="/tim-kiem" method="get">
+                        <div id="div_seach">
+                            <button id="btn_search" type="submit"><img id="search_icon" src="~/Content/client/assets/img/search.png" /></button>
+                            <input id="input_search" type="text" class="form-control" id="txtKeyword" name="keyword" placeholder="Tìm kiếm" />
+                            <script src="~/Scripts/basecontroller.js"></script>
+                        </div>
+                    </form>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-xs-12 col-md-4">
+                    <div id="logo">
+                        <a style="FONT-SIZE: xx-large; font-weight:bold;">NỘI THẤT SEVEN</a>
+                    </div>
+                </div>
+                <div id="account_cart">
+                    <button id="btn_account">
+                        @{ Html.RenderAction("ViewLogin", "RegisterAndLogin");}
+                    </button>
+                    <button id="btn_cart">
+                        <a href="/gio-hang">
+                            <img src="~/Content/client/assets/img/shopping.png" />@{ Html.RenderAction("HeaderCart", "Home");}
+                        </a>
+                    </button>
+                </div>
+            </div>
+            <br />
+        </div>
+
+        <nav id="mainmenu" class="hidden-xs hidden-sm ">
+            <div class="container" style="text-align: center;">
+                <ul class="x1">
+                    <li><a href="/Home/Index">Trang chủ</a></li>
+                    <li>
+                        <div class="dropdown">
+                            <a class="btn dropdown-toggle" id="dropdown_category" data-toggle="dropdown" style="margin-top: -5px;">Danh Mục</a>
+                            @{ Html.RenderAction("Menu", "CategoryProduct");}
+                        </div>
+                    </li>
+                    <li><a href="/Product/ShowProduct/">Sản phẩm</a></li>
+                    <li><a href="/Product/Hots">Hot nhất</a></li>
+                    <li><a href="/Product/Sales">Khuyến mãi</a></li>
+                    <li><a href="/News/View">Tin tức</a></li> <!-- ✅ Mục Tin tức mới -->
+                    <li><a href="/Contact/Contacts">Liên hệ</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div id="home">
+        <div class="container">
+            <section id="featured">
+                <div>
+                    <div>
+                        <img class="slider active" src="~/image/slider/slide1.jpg" stt="0" alt="" />
+                        <img class="slider" src="~/image/slider/slide2.jpg" stt="1" alt="" style="display:none;" />
+                        <img class="slider" src="~/image/slider/slide3.jpg" alt="" stt="2" style="display:none;" />
+                        <img class="slider" src="~/image/slider/slide4.jpg" alt="" stt="3" style="display:none;" />
+                        <a href="" id="prev"><img src="~/image/Previous-icon.png" /></a>
+                        <a href="" id="next"><img src="~/image/Next-2-2-icon.png" /></a>
+                    </div>
+                </div>
+                <div class="banner clearfix">
+                    <div class="col-xs-12 col-sm-6">
+                        <img src="~/images/banner1.png" alt="">
+                    </div>
+                    <div class="col-xs-12 col-sm-6">
+                        <img src="~/images/banner2.png" alt="">
+                    </div>
+                </div>
+            </section>
+            <section id="main">
+                <div id="left" class="col-xs-12 col-sm-4 col-md-3">
+                    <div class="boxleft hidden-xs">
+                        <div class="titboxl">
+                            <span>Mức Giá</span>
+                        </div>
+                        <div class="ctboxleft">
+                            <div class="boxspl" style="text-align:left;">
+                                <form action="/Product/SearchFocus" method="get">
+                                    <div style="margin-left: 40px;">
+                                        <input type="checkbox" class="form-check-input" id="check0" name="check0" value="true">
+                                        <label class="form-check-label" for="check0">Dưới 5 Triệu</label><br />
+                                        <input type="checkbox" class="form-check-input" id="check1" name="check1" value="true">
+                                        <label class="form-check-label" for="check1">5 Triệu - 10 Triệu</label><br />
+                                        <input type="checkbox" class="form-check-input" id="check2" name="check2" value="true">
+                                        <label class="form-check-label" for="check2">10 Triệu - 20 Triệu</label><br />
+                                        <input type="checkbox" class="form-check-input" id="check3" name="check3" value="true">
+                                        <label class="form-check-label" for="check3">20 Triệu - 50 Triệu</label><br />
+                                        <input type="checkbox" class="form-check-input" id="check4" name="check4" value="true">
+                                        <label class="form-check-label" for="check4">Trên 50 Triệu</label>
+                                    </div>
+                                    <input type="submit" class="btn btn-secondary" value="Xem" style="font-size: unset; width: 100%" />
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="boxleft hidden-xs">
+                        @Html.Action("ProductHot", "Product")
+                    </div>
+                    <div class="boxleft hidden-xs">
+                        <div class="titboxl">
+                            <i class="fa fa-rss-square fa-x2 fa-lg" aria-hidden="true"></i>
+                            <span>Tin tức</span>
+                        </div>
+                        <div class="ctboxleft">
+                            <div id="slider-tintuc" class="owl-carousel">
+                                @Html.Action("NewsHot", "News")
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div id="maincontent" class="col-xs-12 col-sm-8 col-md-9">
+                    @RenderSection("Noidungbenphai", required: false)
+                    @RenderSection("Noidungmenu", required: false)
+                    @RenderBody()
+                </div>
+            </section>
+        </div>
+    </div>
+    <button id="toggleChatBot" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; border: none; border-radius: 50%; width: 60px; height: 60px; background: #007bff; color: white; font-size: 24px;">💬</button>
+
+    <!-- Khung chatbot -->
+    <div id="chatbotBox" style="display: none; position: fixed; bottom: 90px; right: 20px; z-index: 9999; width: 550px;">
+        @Html.Partial("~/Views/ChatBot/_ChatBot.cshtml")
+    </div>
+
+    <footer id="footerNew">
+        <div class="container">
+            <div class="row">
+                <!-- Studio Nội Thất -->
+                <div class="col-xs-12 col-sm-3 text-center">
+                    <div class="tit-boxmainNew">
+                        <h3><span>Studio Nội Thất</span></h3>
+                    </div>
+                    <div class="ct-boxft1New">
+                        <p><span>Đẹp - Sang Trọng - Tinh tế</span></p>
+                    </div>
+                </div>
+
+                <!-- Về Chúng Tôi -->
+                <div class="col-xs-12 col-sm-2 text-center">
+                    <div class="tit-boxmainNew">
+                        <h3><span>Về chúng tôi</span></h3>
+                    </div>
+                    <div class="ct-boxft1New">
+                        <ul>
+                            <li><a href="#">Giới thiệu</a></li>
+                            <li><a href="#">Chính sách & Quy định</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hỗ trợ -->
+                <div class="col-xs-12 col-sm-2 text-center">
+                    <div class="tit-boxmainNew">
+                        <h3><span>Hỗ trợ</span></h3>
+                    </div>
+                    <div class="ct-boxft1New">
+                        <ul class="support-links">
+                            <li><a href="#">Chính sách vận chuyển</a></li>
+                            <li><a href="#">Chính sách thanh toán</a></li>
+                            <li><a href="#">Bản đồ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mạng xã hội -->
+                <div class="col-xs-12 col-sm-3 text-center">
+                    <div class="tit-boxmainNew">
+                        <h3><span>Mạng xã hội</span></h3>
+                    </div>
+                    <div class="ct-boxft1New">
+                        <ul class="social-linksNew">
+                            <li><a href="#" target="_blank"><i class="fa fa-facebook"></i> Facebook</a></li>
+                            <li><a href="#" target="_blank"><i class="fa fa-instagram"></i> Instagram</a></li>
+                            <li><a href="#" target="_blank"><i class="fa fa-youtube"></i> YouTube</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Facebook -->
+                <div class="col-xs-12 col-sm-2 text-center">
+                    <div class="tit-boxmainNew">
+                        <h3><span>Facebook</span></h3>
+                    </div>
+                    <div class="ct-boxft1New">
+                        <p><a href="https://www.facebook.com" target="_blank">Theo dõi chúng tôi trên Facebook</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    @*<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+        <df-messenger intent="WELCOME"
+                      chat-title="NộiThấtSeven"
+                      agent-id="c89ad7cb-ae1c-45bd-a3ae-a7968c5029e6"
+                      language-code="vi"></df-messenger>*@
+
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+    <script src="~/Scripts/jquery-ui.js"></script>
+    <script src="~/Content/css/owl.carousel.js"></script>
+    <script src="~/Content/css/jquery.nivo.slider.pack.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $("#btn_cart").hover(function () {
+            $(".top-cart-content").css("display", "block");
+        }, function () {
+            $(".top-cart-content").css("display", "none");
+        });
+    </script>
+    <script>
+        $('#toggleChatBot').click(function () {
+            $('#chatbotBox').toggle();
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var stt = 0;
+            var imgs = $("img.slider");
+            var lastIndex = imgs.length - 1;
+            var intervalTime = 3000;
+            var slideInterval;
+
+            function showSlide(index) {
+                imgs.removeClass("active").hide();
+                imgs.eq(index).addClass("active").fadeIn(800);
+            }
+
+            function startSlider() {
+                slideInterval = setInterval(function () {
+                    stt = (stt >= lastIndex) ? 0 : stt + 1;
+                    showSlide(stt);
+                }, intervalTime);
+            }
+
+            function resetSlider() {
+                clearInterval(slideInterval);
+                startSlider();
+            }
+
+            $("#next").click(function (e) {
+                e.preventDefault();
+                stt = (stt >= lastIndex) ? 0 : stt + 1;
+                showSlide(stt);
+                resetSlider();
+            });
+
+            $("#prev").click(function (e) {
+                e.preventDefault();
+                stt = (stt <= 0) ? lastIndex : stt - 1;
+                showSlide(stt);
+                resetSlider();
+            });
+
+            // Bắt đầu tự động chuyển ảnh
+            startSlider();
+        });
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            $("#slider-tintuc").owlCarousel({
+                autoPlay: 3000,
+                navigation: true,
+                slideSpeed: 300,
+                paginationSpeed: 400,
+                singleItem: true
+            });
+            $("#spmoi").owlCarousel({
+                autoPlay: 3000,
+                itemsCustom: [
+                    [0, 2],
+                    [600, 3],
+                    [1200, 4],
+                ],
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.ulspmobi').on('click', '.iconlist', function () {
+                $(this).toggleClass('iconlist1 iconlist');
+                $(this).siblings('ul.mnboxl_1').show('slow');
+            });
+            $('.ulspmobi').on('click', '.iconlist1', function () {
+                $(this).toggleClass('iconlist1 iconlist');
+                $(this).siblings('ul.mnboxl_1').hide('slow');
+            });
+        });
+    </script>
+    <script>
+        $(document).ready()
+        {
+            $("#mymodaldangky").click(function () {
+                $("#mymodaldangky").modal('show');
+            });
+        }
+    </script>
+    @RenderSection("jsFooter", required: false)
+</body>
+</html>

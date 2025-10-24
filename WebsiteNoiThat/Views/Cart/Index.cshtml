@@ -1,0 +1,104 @@
+﻿@model List<WebsiteNoiThat.Models.CartItem>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section jsFooter{
+    <script src="~/Scripts/cartcontroller.js"></script>
+    <script>
+        $(document).ready(function () {
+            function validateQuantity() {
+                let isValid = true;
+
+                $(".txtQuantity").each(function () {
+                    let stock = parseInt($(this).data("stock"));
+                    let qty = parseInt($(this).val());
+                    let errorLabel = $(this).closest("td").find(".error-msg");
+
+                    if (qty > stock) {
+                        errorLabel.text("Số lượng vượt quá tồn kho (Tồn: " + stock + ")");
+                        isValid = false;
+                    } else if (qty < 1 || isNaN(qty)) {
+                        errorLabel.text("Số lượng phải lớn hơn 0");
+                        isValid = false;
+                    } else {
+                        errorLabel.text(""); // Xóa lỗi
+                    }
+                });
+
+                if (!isValid) {
+                    $("#btnPayment").prop("disabled", true);
+                } else {
+                    $("#btnPayment").prop("disabled", false);
+                }
+            }
+
+            // Kiểm tra khi thay đổi số lượng
+            $(".txtQuantity").on("change keyup", function () {
+                validateQuantity();
+            });
+
+            // Kiểm tra ngay khi load trang
+            validateQuantity();
+        });
+    </script>
+}
+
+<h3 id="title_spmoi" style="text-align:center;">Giỏ hàng</h3>
+
+<div class="content" style="text-align:center">
+    <div class="section group">
+        @if (Model.Count > 0)
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <td>Mã SP</td>
+                        <td>Tên SP</td>
+                        <td>Ảnh SP</td>
+                        <td>Số lượng</td>
+                        <td>Đơn giá</td>
+                        <td>Giảm giá</td>
+                        <td>Thành tiền</td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Product.ProductId</td>
+                            <td>@item.Product.Name</td>
+                            <td><img src="@Url.Content("~/image/" + item.Product.Photo)" width="100" /></td>
+                            <td>
+                                <input type="number" min="1"
+                                       class="txtQuantity"
+                                       data-id="@item.Product.ProductId"
+                                       data-stock="@item.Product.Quantity"
+                                       value="@item.Quantity" />
+                                <div class="error-msg text-danger" style="font-size:13px;"></div>
+                            </td>
+                            <td>@item.Product.Price.GetValueOrDefault(0).ToString("N0")₫</td>
+                            <td>@item.Product.Discount%</td>
+                            <td>@string.Format("{0:#,###.##}", ((item.Product.Price - (item.Product.Price * item.Product.Discount * 0.01)) * item.Quantity))₫</td>
+                            <td>
+                                <a href="#" data-id="@item.Product.ProductId" class="btn btn-danger btn-delete">Xoá</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <hr />
+            <br />
+            <button id="btnDeleteAll" class="btn btn-danger">Xoá giỏ hàng</button>
+            <button id="btnPayment" class="btn btn-success">Gửi đơn hàng</button>
+            <button id="btnContinue" class="btn btn-secondary">Tiếp tục mua hàng</button>
+        }
+        else
+        {
+            <hr />
+            <span class="alert alert-danger">Chưa có sản phẩm nào trong giỏ hàng</span>
+        }
+    </div>
+</div>
